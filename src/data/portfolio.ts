@@ -68,6 +68,8 @@ export const PROFILE = {
   email: 'prasoonjha15@gmail.com',
   phone: '+91 9424313467',
   phoneHref: 'tel:+919424313467',
+  resumeUrl: '/Prasun_Jha_Resume.pdf',
+  resumeFileName: 'Prasun_Jha_Resume.pdf',
   summary:
     'Third-year B.E. Computer Science & Engineering student (5th semester) at Chandigarh University building full-stack React, Node.js, and Supabase web applications through real client freelance projects and team builds, backed by Java, Python, DSA, and Operating Systems fundamentals.',
   cardBio:

@@ -9,6 +9,8 @@ import {
   Send,
   CheckCircle2,
   ArrowUp,
+  Eye,
+  Download,
 } from 'lucide-react';
 import {
   PROFILE,
@@ -26,6 +28,7 @@ import { TopNav } from '../components/TopNav';
 import { StickyProfileCard } from '../components/StickyProfileCard';
 import { SectionHeading } from '../components/SectionHeading';
 import { ProjectVisual } from '../components/ProjectVisual';
+import { ResumeModal } from '../components/ResumeModal';
 
 interface MainEditionProps {
   isDark: boolean;
@@ -55,6 +58,7 @@ export function MainEdition({
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   const filteredSkills =
     skillFilter === 'All'
@@ -591,6 +595,31 @@ export function MainEdition({
                     </a>
                   </div>
 
+                  {/* Resume View & Download */}
+                  <div className="space-y-2 pt-1">
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                      Curriculum Vitae:
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setResumeOpen(true)}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0e0e0e] dark:bg-white text-white dark:text-[#151312] text-xs font-semibold hover:bg-[#f46c38] hover:text-white dark:hover:bg-[#f46c38] dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>View Resume</span>
+                      </button>
+                      <a
+                        href={PROFILE.resumeUrl}
+                        download={PROFILE.resumeFileName}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-black/15 dark:border-white/20 text-[#0e0e0e] dark:text-white text-xs font-semibold hover:border-[#f46c38] hover:text-[#f46c38] dark:hover:border-[#f46c38] dark:hover:text-[#f46c38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download PDF</span>
+                      </a>
+                    </div>
+                  </div>
+
                   <div className="flex items-center gap-3 pt-2">
                     <a
                       href={`mailto:${PROFILE.email}`}
@@ -641,6 +670,8 @@ export function MainEdition({
           </div>
         </footer>
       </main>
+
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }
