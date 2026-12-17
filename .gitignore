@@ -1,0 +1,9 @@
+node_modules
+dist
+.vercel
+.env*
+.impeccable
+.playwright-cli
+*.log
+*.tsbuildinfo
+.DS_Store
