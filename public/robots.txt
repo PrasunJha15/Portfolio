@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://prasunjha.vercel.app/sitemap.xml

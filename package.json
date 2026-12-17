@@ -2,6 +2,14 @@
   "name": "prasun-jha-portfolio",
   "private": true,
   "version": "1.0.0",
+  "description": "Personal portfolio website for Prasun Jha — Full-Stack Engineer & B.E. CSE student at Chandigarh University.",
+  "author": "Prasun Jha <prasoonjha15@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://prasunjha.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrasunJha15/portfolio.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
