@@ -21,17 +21,6 @@ Personal developer portfolio showcasing freelance client builds, full-stack team
 - **Experience, Education, Stack & Certifications** — Filterable technical skill matrix, internship and SIH leadership timeline, academic track, and verified Coursera / LinkedIn Learning credentials.
 - **SEO & Edge Deployment Ready** — Open Graph, Twitter cards, JSON-LD `Person` schema, `robots.txt`, `sitemap.xml`, SPA rewrites, and immutable asset cache headers via `vercel.json`.
 
----
-
-## Featured Projects
-
-| # | Project | Category | Key Stack |
-| --- | --- | --- | --- |
-| 01 | **Counselling Psychologist Platform** | Freelance | React, Vite, TypeScript, Supabase, Vercel, Paytm |
-| 02 | **Perfume Brand Website** | Freelance | Vercel, Supabase, Resend, React |
-| 03 | **ExpenseTracker — MERN Stack** | Team Project | MongoDB, Express.js, React, Node.js, REST APIs |
-| 04 | **BhuSetu — GIS Land Governance DPI** *(SIH 2026 PS 26014)* | Hackathon | GIS Systems, Digital Public Infrastructure |
-| 05 | **Image Upscaling using MATLAB** | Team Project | MATLAB, Image Processing, Technical Reporting |
 
 ---
 
