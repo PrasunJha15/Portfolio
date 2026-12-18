@@ -60,6 +60,14 @@ export function MainEdition({
   const [submitted, setSubmitted] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
   const filteredSkills =
     skillFilter === 'All'
       ? SKILLS
@@ -401,11 +409,15 @@ export function MainEdition({
                       key={skill.name}
                       className="flex items-center gap-4 p-3.5 rounded-2xl bg-white dark:bg-[#1e1c1b] border border-black/8 dark:border-white/8 hover:border-[#f46c38]/60 transition-colors"
                     >
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center font-mono font-bold text-sm shrink-0 shadow-xs"
-                        style={{ backgroundColor: skill.accentBg, color: skill.accentText }}
-                      >
-                        {skill.shortMark}
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-neutral-100 dark:bg-white/8 border border-black/6 dark:border-white/10 p-2.5 shrink-0">
+                        <img
+                          src={skill.iconSrc}
+                          alt={`${skill.name} logo`}
+                          width={28}
+                          height={28}
+                          loading="lazy"
+                          className={`w-7 h-7 object-contain${skill.invertOnDark ? ' dark:invert' : ''}`}
+                        />
                       </div>
                       <div className="min-w-0">
                         <div className="font-display font-bold text-base text-[#0e0e0e] dark:text-white truncate">
@@ -622,34 +634,50 @@ export function MainEdition({
 
                   <div className="flex items-center gap-3 pt-2">
                     <a
-                      href={`mailto:${PROFILE.email}`}
-                      title="Email"
-                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center font-mono text-xs font-medium hover:bg-[#0e0e0e] hover:text-white dark:hover:bg-white dark:hover:text-[#151312] transition-colors"
+                      href={PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="GitHub"
+                      aria-label="GitHub profile"
+                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-[#0e0e0e] hover:text-white dark:hover:bg-white dark:hover:text-[#151312] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
                     >
-                      Em
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-4 h-4">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                      </svg>
                     </a>
                     <a
-                      href={PROFILE.phoneHref}
-                      title="Phone"
-                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center font-mono text-xs font-medium hover:bg-[#0e0e0e] hover:text-white dark:hover:bg-white dark:hover:text-[#151312] transition-colors"
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="LinkedIn"
+                      aria-label="LinkedIn profile"
+                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
                     >
-                      Ph
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-4 h-4">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                      </svg>
                     </a>
                     <a
-                      href="#work"
-                      title="Selected Work"
-                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center font-mono text-xs font-medium hover:bg-[#0e0e0e] hover:text-white dark:hover:bg-white dark:hover:text-[#151312] transition-colors"
+                      href={PROFILE.twitterUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Twitter / X"
+                      aria-label="Twitter / X profile"
+                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-[#0e0e0e] hover:text-white dark:hover:bg-white dark:hover:text-[#151312] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
                     >
-                      Wk
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-4 h-4">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
                     </a>
-                    <a
-                      href="#home"
+                    <button
+                      type="button"
+                      onClick={scrollToTop}
                       title="Back to top"
                       aria-label="Back to top"
-                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-[#f46c38] hover:text-white hover:border-[#f46c38] transition-colors"
+                      className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center hover:bg-[#f46c38] hover:text-white hover:border-[#f46c38] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
                     >
                       <ArrowUp className="w-4 h-4" />
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>

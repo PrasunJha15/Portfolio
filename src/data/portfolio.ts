@@ -43,9 +43,8 @@ export interface SkillItem {
   name: string;
   subtitle: string;
   category: 'Languages' | 'Web & Frameworks' | 'Databases & Cloud' | 'Tools & Core CS';
-  shortMark: string;
-  accentBg: string;
-  accentText: string;
+  iconSrc: string;
+  invertOnDark?: boolean;
 }
 
 export interface CertificationItem {
@@ -70,6 +69,9 @@ export const PROFILE = {
   phoneHref: 'tel:+919424313467',
   resumeUrl: '/Prasun_Jha_Resume.pdf',
   resumeFileName: 'Prasun_Jha_Resume.pdf',
+  githubUrl: 'https://github.com/PrasunJha15',
+  linkedinUrl: 'https://www.linkedin.com/in/prasun-jha-848681336/',
+  twitterUrl: 'https://x.com/PrasunJ49458394',
   summary:
     'Third-year B.E. Computer Science & Engineering student (5th semester) at Chandigarh University building full-stack React, Node.js, and Supabase web applications through real client freelance projects and team builds, backed by Java, Python, DSA, and Operating Systems fundamentals.',
   cardBio:
@@ -330,22 +332,22 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const SKILLS: SkillItem[] = [
-  { name: 'React', subtitle: 'Frontend UI Library', category: 'Web & Frameworks', shortMark: 'Re', accentBg: '#0EA5E9', accentText: '#FFFFFF' },
-  { name: 'TypeScript', subtitle: 'Typed JavaScript', category: 'Languages', shortMark: 'TS', accentBg: '#2563EB', accentText: '#FFFFFF' },
-  { name: 'Node.js & Express', subtitle: 'Backend & REST APIs', category: 'Web & Frameworks', shortMark: 'Nd', accentBg: '#16A34A', accentText: '#FFFFFF' },
-  { name: 'Supabase', subtitle: 'PostgreSQL & Auth', category: 'Databases & Cloud', shortMark: 'Sb', accentBg: '#10B981', accentText: '#FFFFFF' },
-  { name: 'MongoDB', subtitle: 'NoSQL Database', category: 'Databases & Cloud', shortMark: 'Mg', accentBg: '#15803D', accentText: '#FFFFFF' },
-  { name: 'Vercel', subtitle: 'Edge Deployment', category: 'Databases & Cloud', shortMark: '▲', accentBg: '#111111', accentText: '#FFFFFF' },
-  { name: 'Vite', subtitle: 'Build Tooling', category: 'Web & Frameworks', shortMark: 'Vt', accentBg: '#D97706', accentText: '#FFFFFF' },
-  { name: 'Java', subtitle: 'OOP & Core CS', category: 'Languages', shortMark: 'Jv', accentBg: '#EA580C', accentText: '#FFFFFF' },
-  { name: 'Python', subtitle: 'Scripting & Data', category: 'Languages', shortMark: 'Py', accentBg: '#CA8A04', accentText: '#FFFFFF' },
-  { name: 'JavaScript', subtitle: 'ES2022+ Web', category: 'Languages', shortMark: 'JS', accentBg: '#FACC15', accentText: '#111111' },
-  { name: 'HTML5 & CSS3', subtitle: 'Semantic Markup & Layout', category: 'Languages', shortMark: '<>', accentBg: '#F46C38', accentText: '#FFFFFF' },
-  { name: 'MERN Stack', subtitle: 'End-to-End Web Apps', category: 'Web & Frameworks', shortMark: 'MN', accentBg: '#0F172A', accentText: '#C5FF41' },
-  { name: 'Git & GitHub', subtitle: 'Version Control', category: 'Tools & Core CS', shortMark: 'Gt', accentBg: '#DC2626', accentText: '#FFFFFF' },
-  { name: 'MATLAB', subtitle: 'Image Processing', category: 'Tools & Core CS', shortMark: 'ML', accentBg: '#D97706', accentText: '#FFFFFF' },
-  { name: 'IBM SPSS', subtitle: 'Statistical Analysis', category: 'Tools & Core CS', shortMark: 'SP', accentBg: '#1D4ED8', accentText: '#FFFFFF' },
-  { name: 'DSA, OS & DBMS', subtitle: 'Core CS & Networks', category: 'Tools & Core CS', shortMark: 'CS', accentBg: '#334155', accentText: '#FFFFFF' },
+  { name: 'React', subtitle: 'Frontend UI Library', category: 'Web & Frameworks', iconSrc: '/icons/skills/react.svg' },
+  { name: 'TypeScript', subtitle: 'Typed JavaScript', category: 'Languages', iconSrc: '/icons/skills/typescript.svg' },
+  { name: 'Node.js & Express', subtitle: 'Backend & REST APIs', category: 'Web & Frameworks', iconSrc: '/icons/skills/nodejs.svg' },
+  { name: 'Supabase', subtitle: 'PostgreSQL & Auth', category: 'Databases & Cloud', iconSrc: '/icons/skills/supabase.svg' },
+  { name: 'MongoDB', subtitle: 'NoSQL Database', category: 'Databases & Cloud', iconSrc: '/icons/skills/mongodb.svg' },
+  { name: 'Vercel', subtitle: 'Edge Deployment', category: 'Databases & Cloud', iconSrc: '/icons/skills/vercel.svg', invertOnDark: true },
+  { name: 'Vite', subtitle: 'Build Tooling', category: 'Web & Frameworks', iconSrc: '/icons/skills/vitejs.svg' },
+  { name: 'Java', subtitle: 'OOP & Core CS', category: 'Languages', iconSrc: '/icons/skills/java.svg' },
+  { name: 'Python', subtitle: 'Scripting & Data', category: 'Languages', iconSrc: '/icons/skills/python.svg' },
+  { name: 'JavaScript', subtitle: 'ES2022+ Web', category: 'Languages', iconSrc: '/icons/skills/javascript.svg' },
+  { name: 'HTML5 & CSS3', subtitle: 'Semantic Markup & Layout', category: 'Languages', iconSrc: '/icons/skills/html5.svg' },
+  { name: 'MERN Stack', subtitle: 'End-to-End Web Apps', category: 'Web & Frameworks', iconSrc: '/icons/skills/express.svg', invertOnDark: true },
+  { name: 'Git & GitHub', subtitle: 'Version Control', category: 'Tools & Core CS', iconSrc: '/icons/skills/git.svg' },
+  { name: 'MATLAB', subtitle: 'Image Processing', category: 'Tools & Core CS', iconSrc: '/icons/skills/matlab.svg' },
+  { name: 'IBM SPSS', subtitle: 'Statistical Analysis', category: 'Tools & Core CS', iconSrc: '/icons/skills/spss.svg' },
+  { name: 'DSA, OS & DBMS', subtitle: 'Core CS & Networks', category: 'Tools & Core CS', iconSrc: '/icons/skills/corecs.svg' },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [

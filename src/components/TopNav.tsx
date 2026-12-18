@@ -40,6 +40,14 @@ export function TopNav({ isDark, onToggleDark }: TopNavProps) {
     }
   };
 
+  const scrollTopClean = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
   return (
     <>
       <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#fcfcfc]/85 dark:bg-[#151312]/85 border-b border-black/8 dark:border-white/8 transition-colors duration-300">
@@ -47,6 +55,10 @@ export function TopNav({ isDark, onToggleDark }: TopNavProps) {
           {/* Left: Scroll-progress square + wordmark */}
           <a
             href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTopClean();
+            }}
             className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38] rounded-md"
           >
             <div className="relative w-4 h-4 border border-black/30 dark:border-white/30 overflow-hidden bg-transparent">
@@ -72,6 +84,14 @@ export function TopNav({ isDark, onToggleDark }: TopNavProps) {
                 <a
                   key={item.id}
                   href={item.href}
+                  onClick={
+                    item.id === 'home'
+                      ? (e) => {
+                          e.preventDefault();
+                          scrollTopClean();
+                        }
+                      : undefined
+                  }
                   title={item.label}
                   aria-label={item.label}
                   className="group relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-[#0e0e0e] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
@@ -146,7 +166,13 @@ export function TopNav({ isDark, onToggleDark }: TopNavProps) {
                     <li key={item.id}>
                       <a
                         href={item.href}
-                        onClick={() => setMenuOpen(false)}
+                        onClick={(e) => {
+                          setMenuOpen(false);
+                          if (item.id === 'home') {
+                            e.preventDefault();
+                            scrollTopClean();
+                          }
+                        }}
                         className="group flex items-baseline justify-between py-3 border-b border-black/8 dark:border-white/8 hover:pl-2 transition-all"
                       >
                         <span className="text-3xl font-bold tracking-tight group-hover:text-[#f46c38] transition-colors">
